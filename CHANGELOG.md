@@ -1,5 +1,38 @@
 # Changelog
 
+## [1.4.0] - 2026-12-11
+
+### العربية
+
+- إعادة تصميم الواجهة بالكامل (تحديث 180 درجة) من نمط Aurora الزجاجي إلى نمط **Deepslate** المستوحى من عالم ماينكرافت: أسطح حجرية هادئة وأكيدة، ولون تمييز واحد فقط (الزمرد #0C8F52 فاتح / #3DDC84 داكن) محفوظ للإطلاق والتحديد والتقدم فقط، مع بقاء 90% من الشاشة محايدة.
+- عنصر التوقيع الجديد **Hotbar Rails**: الشريط الأيسر أصبح سلسلة خانات مربعة عائمة (48dp × 48dp بأهداف لمس كاملة) بمسافات 8dp، كل خانة بإطار شعري 12dp، والخان النشط يُؤطَّر بإطار زمردي 2dp مثل مؤشر الهوتبار داخل اللعبة نفسها.
+- زر الإطلاق الجديد: حبة زمردية صلبة كاملة (27dp نصف قطر، ~54dp ارتفاع) مع نص/أيقونة متكيفين أبيض/أسود حسب سطوع اللون تلقائيًا (تباين 4.14:1 فاتح و10.6:1 داكن — أعلى من متطلبات WCAG).
+- بطاقة الإصدار: سطح أبيض غير شفاف (97%) بزاوية 16dp وحد شعري محايد بدل الزجاج الملون؛ لوحة الحساب اليمنى: لوحة سحابية 24dp شبه معتمة (93%) بدل الشفافية الزجاجية.
+- خلفيتان جديدتان مولّدتان برمجيًا 1080×2400 (فاتح "Deepslate Dawn" / داكن "Deepslate Night") بتوهج زمردي أرضي خافت، بحجم 17.5KB فقط لكل منهما (أصغر من Aurora بنحو الثلثين).
+- منظومة زوايا متحدة: خانات 12dp، عناصر قائمة 12dp، بطاقات 16dp، لوحات 20dp، أزرار رئيسية حبة كاملة، والحوارات سطح #F0F3F6/#161B22 مع دعم ليلي كامل.
+- ضغط العناصر: تعبئة زمردية 12% عند الضغط مع رجّية (Ripple) محدودة داخل شكل الخانة، وحالة الضغط لا تزيح التخطيط؛ لم يُضف أي محرك حركة جديد.
+- لم يُحذف أي زر أو واجهة: جميع معرفات العناصر الـ29 في الشاشة الرئيسية كما هي، والتوقيع وإعدادات المستخدم وبياناته غير متأثرة.
+
+### English
+
+- Complete UI redesign (180-degree refresh) from the glassy Aurora style to the **Deepslate** language drawn from the Minecraft world: quiet, confident stone surfaces with a single committed emerald accent (#0C8F52 light / #3DDC84 dark) reserved for launch, selection and progress only; 90% of the screen stays neutral.
+- The new signature **Hotbar Rails**: the left rail is now a column of floating square slots (48dp × 48dp with full touch targets) separated by 8dp gaps, each framed with a hairline 12dp corner, and the active page slot framed with a 2dp emerald selection box — exactly like the in-game hotbar selector.
+- New launch button: a full solid emerald pill (27dp radius, ~54dp tall) with auto-adaptive white/black label and icon driven by theme luminance (4.14:1 light and 10.6:1 dark contrast — above WCAG requirements).
+- Version card: an opaque (97%) white surface with 16dp corners and a neutral hairline stroke replacing tinted glass; the right account panel: a 24dp semi-opaque (93%) sheet replacing glass translucency.
+- Two new programmatically generated 1080×2400 wallpapers (light "Deepslate Dawn" / dark "Deepslate Night") with a faint ground emerald glow, only 17.5KB each (about two-thirds smaller than Aurora).
+- One unified radius system: slots 12dp, list items 12dp, cards 16dp, sheets 20dp, primary buttons full pill; dialogs get #F0F3F6/#161B22 surfaces with full night mode coverage.
+- Tactile press states: 12% emerald fill on press with a Ripple bounded to the slot shape, and no layout shift on press; no new animation engine was added.
+- No button or interface removed: all 29 view IDs on the main screen are unchanged; APK signing, user settings and data are untouched.
+
+### Validation
+
+- All 13 modified/created XML resources pass well-formedness and reference-integrity checks (@color/@drawable tokens all resolve).
+- All 29 button/view IDs in activity_main.xml verified present against the 1.3.5.1 baseline by an automated pre-push check.
+- Palette contrast validated mathematically: 16 WCAG checks pass (body ≥4.5:1, large text/icons ≥3:1, in both light and dark, including adaptive start-button text and derived translucent surface blends).
+- New wallpapers verified 1080×2400 with sampled luminance/emerald channels and file sizes; FCLMenuView touch targets now measure 48dp (24dp icon + 12dp padding ×2).
+- SVG icon arc-flag regression guard re-run on touched drawables: 0 issues (68 icons / 210 paths remain validated in CI as before).
+- No physical-device runtime test was performed; CI builds the five APKs with the same signing key and the mandatory Python checks before Gradle.
+
 ## [1.3.5.1] - 2026-11-06
 
 ### العربية

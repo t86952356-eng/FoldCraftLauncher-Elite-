@@ -1,6 +1,24 @@
 [
   {
     "type": "release",
+    "versionCode": 1400,
+    "versionName": "1.4.0",
+    "date": "2026.12.11",
+    "description": [
+      {
+        "lang": "en",
+        "text": "Full UI redesign (180-degree refresh) from Aurora glass to the Deepslate design language: quiet stone surfaces, one committed emerald accent (#0C8F52 light / #3DDC84 dark), Hotbar Rails navigation (7 floating 48dp slots with an emerald selection frame on the active page), a solid emerald launch pill with auto-adaptive contrast-safe label, opaque version card, 24dp account sheet, two new generated 1080x2400 wallpapers (~17.5KB each) and one unified radius system (slots 12dp, cards 16dp, sheets 20dp). All 29 view IDs preserved; signing, settings and data untouched."
+      },
+      {
+        "lang": "ar",
+        "text": "إعادة تصميم كاملة للواجهة (تحديث 180 درجة) من زجاج Aurora إلى لغة تصميم Deepslate: أسطح حجرية هادئة، لون تمييز زمردي واحد (#0C8F52 فاتح / #3DDC84 داكن)، شريط تنقل Hotbar Rails (7 خانات عائمة 48dp بإطار تحديد زمردي للصفحة النشطة)، زر إطلاق زمردي صلب بنص متكيف عالي التباين، بطاقة إصدار غير شفافة، لوحة حساب 24dp، خلفيتان جديدتان مولّدتان 1080x2400 (~17.5KB)، ومنظومة زوايا موحدة (خانات 12dp، بطاقات 16dp، لوحات 20dp). جميع المعرفات الـ29 محفوظة؛ التوقيع والإعدادات والبيانات غير متأثرة."
+      }
+    ],
+    "netdiskUrl": "https://github.com/t86952356-eng/FoldCraftLauncher-Elite-/releases/download/1.4.0/FCL-release-1.4.0-all.apk",
+    "url": "https://github.com/t86952356-eng/FoldCraftLauncher-Elite-/releases/download/1.4.0/FCL-release-1.4.0-all.apk"
+  },
+  {
+    "type": "release",
     "versionCode": 1351,
     "versionName": "1.3.5.1",
     "date": "2026.11.06",

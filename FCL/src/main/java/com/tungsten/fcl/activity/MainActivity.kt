@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.media.MediaPlayer
 import android.net.Uri
@@ -1025,14 +1024,11 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
     }
 
     private fun createBackground(): GradientDrawable {
+        // Deepslate UI（1.4.0）：启动按钮 = 实心主色药丸，夜间自动切换 colorDark
         return GradientDrawable().apply {
-            setColor(Color.TRANSPARENT)
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = ConvertUtils.dip2px(this@MainActivity, 8f).toFloat()
-            setStroke(
-                ConvertUtils.dip2px(this@MainActivity, 1f),
-                ThemeEngine.getInstance().getTheme().getColor2()
-            )
+            cornerRadius = ConvertUtils.dip2px(this@MainActivity, 27f).toFloat()
+            setColor(ThemeEngine.getInstance().getTheme().opaqueColor)
         }
     }
 

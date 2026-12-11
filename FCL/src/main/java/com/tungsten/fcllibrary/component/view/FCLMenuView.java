@@ -8,6 +8,7 @@ import android.util.AttributeSet;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageButton;
 
 import com.tungsten.fcl.R;
@@ -33,8 +34,14 @@ public class FCLMenuView extends AppCompatImageButton {
                     ThemeEngine.getInstance().getTheme().getLtColor()
             };
             setImageTintList(new ColorStateList(state, isSelected ? colorSelected() : colorNormal));
-            RippleDrawable drawable = new RippleDrawable(new ColorStateList(state, colorRipple), null, null);
-            drawable.setRadius(ConvertUtils.dip2px(getContext(), 20));
+            // Deepslate UI（1.4.0）：槽位背景 + 限定在槽位范围内的涟漪（背景与蒙版各自独立实例）
+            android.graphics.drawable.Drawable slot =
+                    AppCompatResources.getDrawable(getContext(), R.drawable.bg_nav_slot);
+            android.graphics.drawable.Drawable slotMask =
+                    AppCompatResources.getDrawable(getContext(), R.drawable.bg_nav_slot);
+            RippleDrawable drawable = new RippleDrawable(
+                    new ColorStateList(state, colorRipple), slot, slotMask);
+            drawable.setRadius(ConvertUtils.dip2px(getContext(), 24));
             setBackgroundDrawable(drawable);
     }
 
@@ -44,11 +51,12 @@ public class FCLMenuView extends AppCompatImageButton {
     }
 
     private void init() {
+        // Deepslate UI（1.4.0）：24dp 图标 + 12dp 内边距 = 48dp 触控目标
         setPadding(
-                ConvertUtils.dip2px(getContext(), 8f),
-                ConvertUtils.dip2px(getContext(), 8f),
-                ConvertUtils.dip2px(getContext(), 8f),
-                ConvertUtils.dip2px(getContext(), 8f)
+                ConvertUtils.dip2px(getContext(), 12f),
+                ConvertUtils.dip2px(getContext(), 12f),
+                ConvertUtils.dip2px(getContext(), 12f),
+                ConvertUtils.dip2px(getContext(), 12f)
         );
         setScaleType(ScaleType.FIT_XY);
         setOnClickListener(view -> {
@@ -62,6 +70,8 @@ public class FCLMenuView extends AppCompatImageButton {
     public void setSelected(boolean selected) {
         final boolean oldSelect = isSelected;
         isSelected = selected;
+        // Deepslate UI（1.4.0）：同步 View 选中态，使槽位背景 state_selected 生效
+        super.setSelected(selected);
         int[][] state = {
                 {
 
